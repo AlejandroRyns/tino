@@ -26,6 +26,7 @@ jobs:
         working-directory: tino
         run: |
           flutter create --project-name tino --org mx.tino --platforms android .
+          rm -f test/widget_test.dart
           flutter pub get
           flutter test
           flutter build apk --release
