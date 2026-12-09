@@ -10,6 +10,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Descomprimir proyecto
+        run: |
+          for z in *.zip; do unzip -o -q "$z"; done
+          ls tino/lib
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -18,16 +22,15 @@ jobs:
         with:
           channel: stable
           cache: true
-      - name: Generar carpeta android
-        run: flutter create --project-name tino --org mx.tino --platforms android .
-      - name: Descargar paquetes
-        run: flutter pub get
-      - name: Pruebas
-        run: flutter test
-      - name: Compilar APK
-        run: flutter build apk --release
+      - name: Compilar
+        working-directory: tino
+        run: |
+          flutter create --project-name tino --org mx.tino --platforms android .
+          flutter pub get
+          flutter test
+          flutter build apk --release
       - name: Subir APK
         uses: actions/upload-artifact@v4
         with:
           name: TINO-apk
-          path: build/app/outputs/flutter-apk/app-release.apk
+          path: tino/build/app/outputs/flutter-apk/app-release.apk
