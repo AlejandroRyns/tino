@@ -24,6 +24,8 @@ jobs:
           cache: true
       - name: Compilar
         working-directory: tino
+        env:
+          API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
         run: bash ci/build.sh
           flutter create --project-name tino --org mx.tino --platforms android .
           rm -f test/widget_test.dart
